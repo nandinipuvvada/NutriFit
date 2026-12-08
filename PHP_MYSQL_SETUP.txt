@@ -1,0 +1,33 @@
+NUTRIFIT PHP + MYSQL SETUP (XAMPP)
+
+1) Copy the complete nutrifit_updated folder into:
+   C:\xampp\htdocs\NutriFit_Full_Source_Code\
+   Keep index.html, register.html, api, css, js, assets and all other pages inside nutrifit_updated.
+
+2) Start Apache and MySQL from XAMPP Control Panel.
+
+3) Open phpMyAdmin:
+   http://localhost/phpmyadmin
+
+4) Click Import -> Choose File -> select:
+   C:\xampp\htdocs\NutriFit_Full_Source_Code\nutrifit_updated\database\nutrifit.sql
+   Click Import / Go.
+   This creates database nutrifit_db and the users, user_profiles, water_logs, activity_logs tables.
+
+5) If your MySQL root account has a password, edit api/db.php and set $DB_PASS to that password.
+   Default XAMPP root password is usually blank on local installations.
+
+6) Open:
+   http://localhost/NutriFit_Full_Source_Code/nutrifit_updated/index.html
+   Create an account, then log in.
+
+7) Use the same URL prefix for the other pages:
+   /home.html /diet.html /workout.html /dashboard.html /profile.html
+
+IMPORTANT
+- Use Apache localhost, not VS Code Live Server, because PHP needs Apache.
+- This package uses PHP PDO prepared statements and password_hash/password_verify.
+- Do not put the project outside htdocs when using this localhost URL.
+- The API endpoints are in api/. The SQL file is in database/.
+- Browser-based localStorage remains for some visual trackers/charts; water additions and completed workout entries are also sent to MySQL when logged in.
+- This is an educational local project. For public deployment, add HTTPS, CSRF protection, stronger session policy, backups and production database credentials.
